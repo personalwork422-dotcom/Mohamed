@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { IntroVideo } from "@/components/IntroVideo";
 
 export const metadata: Metadata = {
   title: "Personal Website Proposal",
@@ -8,5 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>
+        <IntroVideo />
+        {children}
+      </body></html>;
 }

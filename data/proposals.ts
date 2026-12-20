@@ -65,6 +65,7 @@ export const proposals: Record<string, TeacherProposal> = {
       },
     ],
     demoImages: [],
+    demoVideo: "/website-demo.mp4",
     phone: "01003011637",
     instagram: "https://www.instagram.com/moezzzat.73/",
   },

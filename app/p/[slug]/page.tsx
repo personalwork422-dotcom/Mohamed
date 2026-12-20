@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowDown, Instagram, MoveUpRight } from "lucide-react";
 import { getProposal, pricing, proposals } from "@/data/proposals";
+import { VideoSection } from "@/components/VideoSection";
 
 export const dynamicParams = false;
 
@@ -22,12 +23,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const money = (value: number) => `${value.toLocaleString("en-US")} EGP`;
 
+// Every WhatsApp tap on this site reaches the site owner, not the teacher.
+const CONTACT_PHONE = "01129022291";
+
 export default async function ProposalPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const proposal = getProposal(slug);
   if (!proposal) notFound();
 
-  const whatsappNumber = `2${proposal.phone.replace(/^0/, "")}`;
+  const whatsappNumber = `20${CONTACT_PHONE.replace(/^0/, "")}`;
   const whatsappMessage = encodeURIComponent(`Hello, I've reviewed the website proposal for ${proposal.name}. I'd like to discuss the idea and learn more about the project.`);
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
@@ -122,9 +126,16 @@ export default async function ProposalPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
+      <section id="concept-video" className="container-wide py-28 md:py-36">
+        <SectionHeading number="04" title="See the concept in action" subtitle="A short walkthrough of the proposed website experience, from the first page to the student area." />
+        <div className="mt-14">
+          <VideoSection src={proposal.demoVideo ?? "/videos/website-demo.mp4"} captions="/videos/website-demo.vtt" />
+        </div>
+      </section>
+
       <section className="border-y rule bg-[#171815] py-28 md:py-36">
         <div className="container-wide">
-          <SectionHeading number="04" title="How it works" subtitle="A straightforward process, from first conversation to a finished website." />
+          <SectionHeading number="05" title="How it works" subtitle="A straightforward process, from first conversation to a finished website." />
           <div className="mt-16 grid gap-10 md:grid-cols-3">
             {[
               ["01", "We talk", "A short conversation about your teaching system, students, and requirements."],
@@ -136,7 +147,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ slug:
       </section>
 
       <section className="container-wide py-28 md:py-36">
-        <SectionHeading number="05" title="The investment" subtitle="A clear one-time development fee, with optional ongoing maintenance." />
+        <SectionHeading number="06" title="The investment" subtitle="A clear one-time development fee, with optional ongoing maintenance." />
         <div className="mt-14 grid gap-px bg-white/15 md:grid-cols-[1.3fr_.7fr]">
           <div className="bg-[#171815] p-8 md:p-12">
             <p className="eyebrow">Website development</p>
@@ -162,7 +173,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ slug:
             <div><p className="text-sm">Have a project in mind?</p><p className="mt-2 text-sm text-black/60">Let's talk through what your students need.</p></div>
             <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-14 items-center justify-center gap-4 bg-ink px-7 py-4 text-xs font-bold uppercase tracking-[.13em] text-paper transition hover:bg-black">Let's talk on WhatsApp <MoveUpRight size={16} /></a>
           </div>
-          <p className="mt-8 text-xs text-black/65">WhatsApp: {proposal.phone}</p>
+          <p className="mt-8 text-xs text-black/65">WhatsApp: {CONTACT_PHONE}</p>
         </div>
       </section>
 
@@ -178,7 +189,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ slug:
 function SectionHeading({ number, title, subtitle, light = false }: { number: string; title: string; subtitle: string; light?: boolean }) {
   return (
     <div className="grid gap-6 md:grid-cols-[100px_1fr]">
-      <span className={`eyebrow ${light ? "!text-black/50" : ""}`}>{number} / 05</span>
+      <span className={`eyebrow ${light ? "!text-black/50" : ""}`}>{number} / 06</span>
       <div><h2 className="text-[clamp(2.8rem,6vw,5.4rem)] font-medium leading-[.95] tracking-[-.07em]">{title}</h2><p className={`mt-6 max-w-xl text-sm leading-7 ${light ? "text-black/60" : "text-muted"}`}>{subtitle}</p></div>
     </div>
   );
