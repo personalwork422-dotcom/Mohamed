@@ -139,7 +139,7 @@ export function IntroVideo() {
       onKeyDown={(event) => {
         if (event.key === "Escape") close();
       }}
-      className={`fixed inset-0 z-[100] overflow-hidden bg-[#08090a] ${
+      className={`fixed inset-0 z-[100] overflow-hidden bg-black/70 md:bg-[#08090a] ${
         reduceMotion ? "" : "transition-opacity duration-500 ease-out"
       } ${leaving ? "pointer-events-none opacity-0" : "opacity-100"}`}
     >
@@ -158,7 +158,7 @@ export function IntroVideo() {
         onPlaying={() => setBlocked(false)}
         onEnded={close}
         onError={close}
-        className="absolute inset-0 h-full w-full object-contain"
+        className="absolute inset-x-0 top-1/2 h-auto w-full -translate-y-1/2 object-contain md:inset-0 md:h-full md:w-full md:translate-y-0"
       >
         Your browser cannot play this video.
       </video>
